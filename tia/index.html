@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diva Sabores</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        /* FUNDO */
+        
+        .fundo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.25) 0%, transparent 40%), radial-gradient(circle at 20% 30%, #ffb3d9 0%, transparent 50%), radial-gradient(circle at 80% 70%, #ff69b4 0%, transparent 50%), linear-gradient(135deg, #ff4da6, #ff1f8f);
+            z-index: 0;
+        }
+        /* BRILHO */
+        
+        @keyframes brilhoGiro {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        .brilho {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            animation: brilhoGiro 40s linear infinite;
+            z-index: 0;
+        }
+        
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        .conteudo {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        /* TÍTULO */
+        
+        h1 {
+            font-family: 'Lobster', cursive;
+            font-size: 52px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+        }
+        /* TEXTO */
+        
+        .descricao {
+            font-size: 18px;
+            max-width: 400px;
+        }
+        /* BOTÃO CARDÁPIO */
+        
+        .cardapio-btn {
+            padding: 16px 45px;
+            border-radius: 40px;
+            border: none;
+            background: white;
+            color: #ff1493;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .cardapio-btn:hover {
+            transform: translateY(-3px);
+        }
+        /* LOGO */
+        
+        .logo {
+            margin-top: 10px;
+        }
+        
+        .logo img {
+            width: 130px;
+            height: auto;
+        }
+        /* BOTÕES FIXOS NA BORDA */
+        
+        .links {
+            position: fixed;
+            bottom: 15px;
+            /* distância da borda inferior */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 3;
+        }
+        
+        .social-btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: .3s;
+        }
+        
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf);
+        }
+        
+        .ifood {
+            background: #ea1d2c;
+        }
+        
+        .social-btn:hover {
+            transform: scale(1.05);
+        }
+        html, body {
+    overflow-x: hidden;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="fundo"></div>
+    <div class="brilho"></div>
+    <canvas id="particles"></canvas>
+
+    <div class="conteudo">
+
+        <h1>Diva Sabores</h1>
+
+        <p class="descricao">
+            As batatas recheadas mais irresistíveis do iFood 🍟✨<br> Sabor, cremosidade e muito recheio em cada mordida.
+        </p>
+
+        <button class="cardapio-btn" onclick="irParaCardapio()">Ver Cardápio</button>
+
+        <div class="logo">
+            <img src="logo.png" alt="Logo Diva Sabores">
+        </div>
+
+    </div>
+
+    <!-- BOTÕES FIXOS -->
+    <div class="links">
+        <a href="https://www.instagram.com/p/DUaljTkkUjv/" target="_blank" class="social-btn insta">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+
+        <a href="https://www.ifood.com.br/delivery/embu-das-artes-sp/diva-sabores-jardim-vista-alegre/ad94a6cc-91c2-4d8d-bb1c-3b53f4560bd7?UTM_Medium=share" target="_blank" class="social-btn ifood">
+        🍟 iFood
+    </a>
+    </div>
+
+    <script>
+        function irParaCardapio() {
+            window.location.href = "cardapio.html";
+        }
+
+        /* PARTÍCULAS */
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = Math.random() * 0.8 + 0.2;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                this.y -= this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = "rgba(255,255,255," + this.opacity + ")";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 250; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+
+</html>

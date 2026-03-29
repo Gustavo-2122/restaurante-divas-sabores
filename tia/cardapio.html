@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diva Sabores - Cardápio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(180deg,#ff2d8d,#ff3fa0,#ff6bb5);
+color:white;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.container{
+padding:20px;
+text-align:center;
+}
+
+h1{
+font-size:34px;
+margin-top:20px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.sub{
+color:#ffd1e8;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:18px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+overflow:hidden;
+cursor:pointer;
+transition:0.35s;
+border:1px solid rgba(255,255,255,0.3);
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-6px) scale(1.04);
+box-shadow:0 12px 30px rgba(0,0,0,0.25);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-bottom:2px solid rgba(255,255,255,0.2);
+}
+
+.card h3{
+padding:14px;
+font-size:15px;
+}
+
+.section-title{
+margin:40px 0 15px;
+font-size:22px;
+text-align:left;
+border-left:4px solid #fff;
+padding-left:10px;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.modal-content{
+background:#ff3fa0;
+border-radius:20px;
+width:100%;
+max-width:320px;
+padding:25px;
+text-align:center;
+}
+
+.modal-content img{
+width:100%;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.size-btn{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:30px;
+background:#ff9800;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+.ifood-btn{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:30px;
+background:#ea1d2c;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.close{
+margin-top:10px;
+color:#fff;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+
+<h1>DIVA SABORES</h1>
+<p class="sub">Escolha seu sabor favorito</p>
+
+<h2 class="section-title">🥔 Batatas Recheadas</h2>
+
+<div class="grid">
+
+<div class="card" onclick="openModal('Calabresa Acebolada','tatata.png',23,27)">
+<img src="tatata.png">
+<h3>Calabresa Acebolada<br>R$ 23.00 / R$ 27.00</h3>
+</div>
+
+<div class="card" onclick="openModal('Frango Desfiado','tatata.png',25,30)">
+<img src="tatata.png">
+<h3>Frango Desfiado<br>R$ 25.00 / R$ 30.00</h3>
+</div>
+
+<div class="card" onclick="openModal('Strogonoff de Frango','tatata.png',27,30)">
+<img src="tatata.png">
+<h3>Strogonoff de Frango<br>R$ 27.00 / R$ 30.00</h3>
+</div>
+
+<div class="card" onclick="openModal('Strogonoff de Carne','tatata.png',28,32)">
+<img src="tatata.png">
+<h3>Strogonoff de Carne<br>R$ 28.00 / R$ 32.00</h3>
+</div>
+
+<div class="card" onclick="openModal('Carne Maluca','tatata.png',27,32)">
+<img src="tatata.png">
+<h3>Carne Maluca<br>R$ 27.00 / R$ 32.00</h3>
+</div>
+
+<div class="card" onclick="openModal('Carne Seca','tatata.png',31,43)">
+<img src="tatata.png">
+<h3>Carne Seca<br>R$ 31.00 / R$ 43.00</h3>
+</div>
+
+</div>
+
+<h2 class="section-title">🥤 Refrigerantes 350ml</h2>
+
+<div class="grid">
+
+<div class="card" onclick="window.open(ifoodLink)">
+<img src="coca-cola.png">
+<h3>Coca-Cola<br>R$ 8,00</h3>
+</div>
+
+<div class="card" onclick="window.open(ifoodLink)">
+<img src="coca-zero.png">
+<h3>Coca-Cola Zero<br>R$ 8,00</h3>
+</div>
+
+<div class="card" onclick="window.open(ifoodLink)">
+<img src="download.png">
+<h3>Guaraná<br>R$ 7,00</h3>
+</div>
+
+<div class="card" onclick="window.open(ifoodLink)">
+<img src="downlo.png">
+<h3>Fanta<br>R$ 7,00</h3>
+</div>
+
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+
+<img id="modalImg">
+<h2 id="modalTitle"></h2>
+
+<button class="size-btn" onclick="chooseSize()" id="btn300"></button>
+<button class="size-btn" onclick="chooseSize()" id="btn500"></button>
+
+<button class="ifood-btn" id="ifoodBtn" style="display:none">
+Pedir no iFood
+</button>
+
+<p class="close" onclick="closeModal()">Fechar</p>
+
+</div>
+</div>
+
+<script>
+
+let ifoodLink="https://www.ifood.com.br/delivery/embu-das-artes-sp/diva-sabores-jardim-vista-alegre/ad94a6cc-91c2-4d8d-bb1c-3b53f4560bd7?UTM_Medium=share";
+
+function openModal(nome,img,preco300,preco500){
+
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalTitle").innerText=nome;
+document.getElementById("modalImg").src=img;
+
+document.getElementById("btn300").innerText="300g - R$ " + preco300.toFixed(2);
+document.getElementById("btn500").innerText="500g - R$ " + preco500.toFixed(2);
+document.getElementById("ifoodBtn").style.display="none";
+
+}
+
+function chooseSize(){
+
+let botao=document.getElementById("ifoodBtn");
+
+botao.style.display="block";
+
+botao.onclick=function(){
+window.open(ifoodLink);
+}
+
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+/* PARTÍCULAS */
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+class Particle{
+constructor(){
+this.x=Math.random()*canvas.width;
+this.y=Math.random()*canvas.height;
+this.size=Math.random()*3+1;
+this.speedY=Math.random()*1+0.5;
+}
+
+update(){
+this.y+=this.speedY;
+if(this.y>canvas.height){
+this.y=0;
+this.x=Math.random()*canvas.width;
+}
+}
+
+draw(){
+ctx.fillStyle="rgba(255,180,0,0.8)";
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fill();
+}
+}
+
+function init(){
+for(let i=0;i<140;i++){
+particles.push(new Particle());
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+p.update();
+p.draw();
+});
+
+requestAnimationFrame(animate);
+}
+
+init();
+animate();
+
+</script>
+
+<a href="https://wa.me/5511986655284?text=Olá%20tenho%20uma%20dúvida%20sobre%20o%20cardápio"
+class="whatsapp-chat" target="_blank">
+💬
+</a>
+
+<style>
+.whatsapp-chat{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25D366;
+color:white;
+font-size:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+z-index:9999;
+transition:0.3s;
+}
+
+.whatsapp-chat:hover{
+transform:scale(1.1);
+}
+</style>
+
+</body>
+</html>
